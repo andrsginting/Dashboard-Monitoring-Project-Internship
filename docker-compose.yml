@@ -1,0 +1,17 @@
+services:
+  dashboard-monitor:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: ${IMAGE_NAME:-dashboard-monitor}:${TAG:-latest}
+    container_name: dashboard-monitor2
+    ports:
+      - "8080:8080"  # Frontend
+      - "3001:3001"  # Backend API
+    environment:
+      - NODE_ENV=development
+      - HOST=0.0.0.0
+      - PORT=8080
+    restart: unless-stopped
+
+

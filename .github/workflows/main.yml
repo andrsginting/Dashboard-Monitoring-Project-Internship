@@ -1,0 +1,26 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, Brainard, new-feature]  # Run CI on all branches
+  pull_request:
+    branches: [main]  # Run CI when PR is opened for main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        wit
+          node-version: 18  # Change if needed
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Tests
+        run: echo "No tests yet" && exit 0  # Prevents errors if no tests
